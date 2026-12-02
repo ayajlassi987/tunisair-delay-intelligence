@@ -1,0 +1,24 @@
+// Power BI > table fact_vols > Nouvelle mesure. Copier UNE mesure à la fois (sans les lignes //).
+
+Nb vols = COUNTROWS ( fact_vols )
+
+Nb vols annules = CALCULATE ( [Nb vols], fact_vols[is_annule] = TRUE () )
+
+Taux annulation = DIVIDE ( [Nb vols annules], [Nb vols] )
+
+Retard moyen (min) = AVERAGE ( fact_vols[retard_arrivee_min] )
+
+// Un retard vide vaudrait 0 dans une comparaison DAX : on l'exclut
+Nb vols mesures = CALCULATE ( [Nb vols], FILTER ( fact_vols, NOT ISBLANK ( fact_vols[retard_arrivee_min] ) ) )
+
+Ponctualite 15 min = DIVIDE ( CALCULATE ( [Nb vols], FILTER ( fact_vols, NOT ISBLANK ( fact_vols[retard_arrivee_min] ) && fact_vols[retard_arrivee_min] <= 15 ) ), [Nb vols mesures] )
+
+Cout TND = SUM ( fact_vols[cout_retard_tnd] )
+
+Cout par vol TND = DIVIDE ( [Cout TND], [Nb vols] )
+
+// Dénominateur : uniquement les vols dont la météo est connue
+Part cout meteo defavorable = DIVIDE ( CALCULATE ( [Cout TND], fact_vols[is_meteo_defavorable] = TRUE () ), CALCULATE ( [Cout TND], fact_vols[is_meteo_connue] = TRUE () ) )
+
+// Modélisation > Nouveau paramètre > Plage numérique "Remplissage" : décimal, 0.5 à 1, pas 0.05, défaut 0.80
+Cout simule TND = [Cout TND] * DIVIDE ( SELECTEDVALUE ( Remplissage[Remplissage], 0.80 ), 0.80 )

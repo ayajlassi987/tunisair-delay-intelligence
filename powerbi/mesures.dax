@@ -1,0 +1,28 @@
+// Power BI > table fact_vols > Nouvelle mesure. Copier UNE mesure à la fois (sans les lignes //).
+// Le nom de table peut être préfixé ("gold fact_vols") : renommez-la fact_vols dans Power BI.
+
+Nb vols = COUNTROWS ( fact_vols )
+
+Retard moyen (min) = AVERAGE ( fact_vols[retard_min] )
+
+// Un retard vide vaudrait 0 dans une comparaison DAX : on l'exclut explicitement
+Nb vols ponctuels = CALCULATE ( [Nb vols], FILTER ( fact_vols, NOT ISBLANK ( fact_vols[retard_min] ) && fact_vols[retard_min] <= 15 ) )
+
+Ponctualite 15 min = DIVIDE ( [Nb vols ponctuels], CALCULATE ( [Nb vols], FILTER ( fact_vols, NOT ISBLANK ( fact_vols[retard_min] ) ) ) )
+
+Nb vols CE261 = CALCULATE ( [Nb vols], fact_vols[is_ce261] = TRUE () )
+
+Exposition TND = SUM ( fact_vols[cout_ce261_tnd] )
+
+Exposition EUR = SUM ( fact_vols[cout_ce261_eur] )
+
+Exposition meteo defavorable TND = CALCULATE ( [Exposition TND], fact_vols[is_meteo_defavorable] = TRUE () )
+
+// Dénominateur : uniquement les vols dont la météo est connue
+Part exposition avec meteo defavorable = DIVIDE ( [Exposition meteo defavorable TND], CALCULATE ( [Exposition TND], fact_vols[is_meteo_connue] = TRUE () ) )
+
+Exposition par vol TND = DIVIDE ( [Exposition TND], [Nb vols] )
+
+// Simulation : Modélisation > Nouveau paramètre > Plage numérique, nommé "Remplissage",
+// décimal, min 0.5, max 1, pas 0.05, défaut 0.75. Puis :
+Exposition simulee TND = [Exposition TND] * DIVIDE ( SELECTEDVALUE ( Remplissage[Remplissage], 0.75 ), 0.75 )

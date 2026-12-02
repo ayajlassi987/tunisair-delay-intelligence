@@ -1,0 +1,6 @@
+﻿# Données : non publiées (conditions Zindi) et trop lourdes
+data/
+version_nyc/data/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
