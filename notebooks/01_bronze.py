@@ -28,25 +28,33 @@ print("batch :", BATCH_ID)
 
 # COMMAND ----------
 
-def ingerer_csv(nom, table):
+def ingerer_csv(nom, table, attendues):
     chemin = f"{LANDING}/{nom}"
     if not os.path.exists(chemin):
         raise FileNotFoundError(f"Déposez {nom} dans {LANDING}")
-    if existe("bronze", table) and lire("bronze", table).filter(F.col("_source_file") == nom).limit(1).count() > 0:
-        print(f"{nom} déjà ingéré")
-        return
+    if existe("bronze", table):
+        manquantes = set(attendues) - set(lire("bronze", table).columns)
+        if manquantes:
+            raise ValueError(f"bronze.{table} a de mauvaises colonnes (manque {manquantes}). "
+                             f"Exécutez DROP TABLE {t('bronze', table)} puis relancez.")
+        if lire("bronze", table).filter(F.col("_source_file") == nom).limit(1).count() > 0:
+            print(f"{nom} déjà ingéré")
+            return
     # inferSchema=False : tout reste en STRING, rien n'est corrigé en Bronze
     df = (spark.read.option("header", True).option("inferSchema", False)
-          .option("quote", '"').option("escape", '"').option("multiLine", True).csv(chemin)
-          .withColumn("_ingestion_date", F.current_timestamp())
+          .option("quote", '"').option("escape", '"').option("multiLine", True).csv(chemin))
+    manquantes = set(attendues) - set(df.columns)
+    if manquantes:
+        raise ValueError(f"{nom} n'est pas le bon fichier : colonnes {manquantes} absentes")
+    df = (df.withColumn("_ingestion_date", F.current_timestamp())
           .withColumn("_source_file", F.lit(nom))
           .withColumn("_batch_id", F.lit(BATCH_ID)))
     ajouter(df, "bronze", table)
     print(f"{nom} -> bronze.{table}")
 
 
-ingerer_csv("flights.csv", "flights_raw")
-ingerer_csv("airports.csv", "airports_raw")
+ingerer_csv("flights.csv", "flights_raw", ["DATOP", "FLTID", "DEPSTN", "ARRSTN", "STD", "STA", "STATUS", "AC"])
+ingerer_csv("airports.csv", "airports_raw", ["iata_code", "latitude_deg", "longitude_deg", "iso_country"])
 
 # COMMAND ----------
 

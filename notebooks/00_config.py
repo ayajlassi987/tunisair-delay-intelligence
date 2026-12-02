@@ -9,15 +9,17 @@ import uuid
 from pyspark.sql import functions as F, Window
 
 # Le seul endroit où changer le numéro de groupe (minuscules, chiffres et _ uniquement)
-dbutils.widgets.text("catalog", "tp_decisionnel_dbx_groupe_xx")
+dbutils.widgets.text("catalog", "tp_decisionnel_dbx_groupe_02")
 CATALOG = dbutils.widgets.get("catalog")
 LANDING = f"/Volumes/{CATALOG}/bronze/raw_landing"
 
 # Hypothèses métier (à citer dans le rapport)
 TAUX_REMPLISSAGE = 0.75   # part des sièges occupés
 SIEGES_DEFAUT = 150       # appareil inconnu
-SIEGES_PAR_TYPE = {"31A": 144, "32A": 162, "320": 162, "319": 144, "332": 266,
-                   "736": 126, "AT7": 70, "CR9": 90}
+# Ordres de grandeur par famille d'avion (hypothèses, pas la configuration réelle de Tunisair)
+SIEGES_PAR_TYPE = {"31A": 144, "31B": 144, "319": 144, "32A": 162, "320": 162, "332": 266,
+                   "343": 295, "345": 295, "733": 148, "734": 168, "736": 126, "738": 189,
+                   "AT7": 70, "CR9": 90, "M87": 130}
 SEUIL_RAFALES_KMH, SEUIL_PLUIE_MM, SEUIL_NEIGE_CM = 60.0, 20.0, 1.0
 SEUIL_CE261_MIN = 180
 

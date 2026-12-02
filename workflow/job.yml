@@ -2,8 +2,8 @@
 # Databricks > Jobs & Pipelines > votre job > menu ... > Edit as YAML, ou recréez-le à la main (guide, étape 8).
 resources:
   jobs:
-    Workflow_RetardsTunisair_ETL_Groupe_XX:
-      name: Workflow_RetardsTunisair_ETL_Groupe_XX
+    Workflow_RetardsTunisair_ETL_Groupe_02:
+      name: Workflow_RetardsTunisair_ETL_Groupe_02
       max_concurrent_runs: 1
       schedule:
         quartz_cron_expression: "0 0 0 * * ?"   # tous les jours à 00:00
@@ -14,7 +14,7 @@ resources:
           - VOTRE_EMAIL
       parameters:
         - name: catalog
-          default: tp_decisionnel_dbx_groupe_xx
+          default: tp_decisionnel_dbx_groupe_02
       tasks:
         - task_key: Ingestion_Bronze
           notebook_task:

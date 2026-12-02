@@ -1,5 +1,5 @@
 -- A exécuter dans SQL Editor après le pipeline. Sert aux captures d'écran et au rapport.
-USE CATALOG tp_decisionnel_dbx_groupe_xx;
+USE CATALOG tp_decisionnel_dbx_groupe_02;
 
 -- 1. Volume : la consigne demande au moins 1000 lignes
 SELECT COUNT(*) AS nb_vols FROM gold.fact_vols;

@@ -1,6 +1,6 @@
 -- A exécuter UNE FOIS, après la première exécution réussie de 03_gold.
 -- Dans Unity Catalog, PK et FK sont informatives (non vérifiées) : les contrôles réels sont dans 03_gold.
-USE CATALOG tp_decisionnel_dbx_groupe_xx;
+USE CATALOG tp_decisionnel_dbx_groupe_02;
 USE SCHEMA gold;
 
 ALTER TABLE dim_date     ALTER COLUMN date_key     SET NOT NULL;
