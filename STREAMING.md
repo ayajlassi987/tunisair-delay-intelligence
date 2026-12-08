@@ -84,7 +84,7 @@ Dans le dossier Databricks du projet (celui qui contient `00_config`), créez un
 | `Stream_Gold` | `streaming/23_stream_gold` | `Stream_Silver` |
 
 - **Job parameters :** `catalog` = `tp_decisionnel_dbx_groupe_02`
-- **Add trigger > File arrival**, chemin `/Volumes/tp_decisionnel_dbx_groupe_02/bronze/raw_landing/stream/events/`. Options avancées si proposées : *Minimum time between triggers* 60 s, *Wait after last change* 60 s.
+- **Add trigger > File arrival**, chemin `/Volumes/tp_decisionnel_dbx_groupe_02/bronze/raw_landing/stream/events/`. Options avancées si proposées : *Minimum time between triggers* 60 s ; laissez *Wait after last change* vide (sinon le job attend la fin du simulateur, qui dépose un fichier toutes les 15 s).
 - **Notifications :** votre e-mail, en cas d'échec.
 - **Max concurrent runs : 1**
 

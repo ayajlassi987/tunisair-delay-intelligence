@@ -87,7 +87,9 @@ if __name__ == "__main__" and "SANS_EXECUTION" not in globals():
     brut = lire("bronze", "flights_raw")
     jour = dbutils.widgets.get("jour_rejoue").strip()
     if not jour:
-        jour = (brut.groupBy("DATOP").count().filter(F.col("DATOP").rlike(r"^\d{4}-\d{2}-\d{2}$"))
+        # date réelle uniquement : exclut les dates invalides injectées (ex. 2016-13-45)
+        valide = F.col("DATOP").rlike(r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
+        jour = (brut.groupBy("DATOP").count().filter(valide)
                 .orderBy(F.desc("count")).first()["DATOP"])
     vols = [r.asDict() for r in brut.filter(F.col("DATOP") == jour).dropDuplicates(["ID"]).collect()]
     nb, pause = int(dbutils.widgets.get("nb_fichiers")), float(dbutils.widgets.get("pause_s"))

@@ -1,4 +1,4 @@
-# Tunisair Delay Intelligence
+��# Tunisair Delay Intelligence
 
 **Plateforme décisionnelle sur Databricks pour mesurer le coût des retards de Tunisair et leur lien avec la météo.**
 
@@ -59,9 +59,9 @@ Un second workflow traite des **événements de vols au fil de l'eau** : Auto Lo
 
 | Source | Format | Rôle |
 |---|---|---|
-| [Vols Tunisair](https://zindi.africa/competitions/flight-delay-prediction-challenge) (Zindi) : 107 833 vols, 2016-2018 | CSV | Source principale |
+| [Vols Tunisair](https://zindi.africa/competitions/flight-delay-prediction-challenge(Zindi: 107 833 vols, 2016-2018 | CSV | Source principale |
 | [OurAirports](https://ourairports.com/data/) | CSV | Pays et coordonnées des 133 aéroports desservis |
-| [Open-Meteo](https://open-meteo.com/) (archive historique) | API JSON | Pluie, rafales et neige par aéroport et par jour |
+| [Open-Meteo](https://open-meteo.com/) (archive historique| API JSON | Pluie, rafales et neige par aéroport et par jour |
 | [ExchangeRate-API](https://www.exchangerate-api.com/) | API JSON | Taux EUR → TND |
 
 **Les données ne sont pas incluses dans ce dépôt.** Les conditions de Zindi interdisent de les republier : téléchargez `Train.csv` vous-même (voir [Démarrage](#démarrage)).

@@ -1,0 +1,25 @@
+createOrReplace
+
+	ref table live_kpi_heure
+
+		measure 'Vols suivis' = SUM ( live_kpi_heure[nb_vols] )
+			formatString: #,0
+
+		measure 'Retard moyen flux (min)' = DIVIDE ( SUMX ( live_kpi_heure, live_kpi_heure[retard_moyen_min] * live_kpi_heure[nb_vols] ), [Vols suivis] )
+			formatString: 0.0
+
+		measure 'Part retards 15 min' = DIVIDE ( SUM ( live_kpi_heure[nb_retards_15] ), [Vols suivis] )
+			formatString: 0.0%
+
+		measure 'Exposition flux TND' = SUM ( live_kpi_heure[exposition_tnd] )
+			formatString: #,0
+
+		measure 'Latence moyenne (s)' = DIVIDE ( SUMX ( live_kpi_heure, live_kpi_heure[latence_moyenne_s] * live_kpi_heure[nb_vols] ), [Vols suivis] )
+			formatString: 0.0
+
+		measure 'Derniere mise a jour' = MAX ( live_kpi_heure[maj_le] )
+
+	ref table live_alertes_ce261
+
+		measure 'Alertes CE261' = COUNTROWS ( live_alertes_ce261 )
+			formatString: #,0
