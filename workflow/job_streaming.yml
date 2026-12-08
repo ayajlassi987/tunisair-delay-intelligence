@@ -1,0 +1,36 @@
+# Workflow streaming : se déclenche dès que de nouveaux fichiers arrivent dans le volume.
+# Remplacez VOTRE_EMAIL et VOTRE_DOSSIER. Création à la main : voir STREAMING.md, étape 4.
+resources:
+  jobs:
+    Workflow_RetardsTunisair_Streaming_Groupe_02:
+      name: Workflow_RetardsTunisair_Streaming_Groupe_02
+      max_concurrent_runs: 1            # les arrivées pendant une exécution sont traitées à la suivante
+      trigger:
+        pause_status: UNPAUSED
+        file_arrival:
+          url: /Volumes/tp_decisionnel_dbx_groupe_02/bronze/raw_landing/stream/events/
+          min_time_between_triggers_seconds: 60
+          wait_after_last_change_seconds: 60
+      email_notifications:
+        on_failure:
+          - VOTRE_EMAIL
+      parameters:
+        - name: catalog
+          default: tp_decisionnel_dbx_groupe_02
+      tasks:
+        - task_key: Stream_Bronze
+          notebook_task:
+            notebook_path: /Workspace/Users/VOTRE_DOSSIER/retards_tunisair/streaming/21_stream_bronze
+            source: WORKSPACE
+        - task_key: Stream_Silver
+          depends_on:
+            - task_key: Stream_Bronze
+          notebook_task:
+            notebook_path: /Workspace/Users/VOTRE_DOSSIER/retards_tunisair/streaming/22_stream_silver
+            source: WORKSPACE
+        - task_key: Stream_Gold
+          depends_on:
+            - task_key: Stream_Silver
+          notebook_task:
+            notebook_path: /Workspace/Users/VOTRE_DOSSIER/retards_tunisair/streaming/23_stream_gold
+            source: WORKSPACE
